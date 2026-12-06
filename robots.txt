@@ -1,0 +1,28 @@
+# robots.txt — 안지희 · AI 업무혁신 AX 실무 강사 강의 섭외 안내
+# 검색엔진과 AI 답변 엔진 모두에게 전체 공개합니다.
+
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://ahnjihee-lecture.vercel.app/sitemap.xml

@@ -5,3 +5,5 @@ build.py
 measure.py
 pdf_build.py
 render.py
+apply_photo.py
+apply_aeo.py

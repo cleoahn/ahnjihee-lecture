@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   안지희 강의 섭외용 웹페이지 — 기업 HR · 지자체·평생학습관 · 교육기관 담당자 대상
-  · 단일 HTML 파일 (CSS 내장, 자바스크립트 없음, 이미지 없음)
+  · 단일 HTML 파일 (CSS 내장, 프로필 사진 base64 내장, 자바스크립트는 JSON-LD만)
   · 색: 화이트 #FFFFFF · 코랄 #FF385C · 차콜 #222222 · 라이트 그레이 #F7F7F7
   · 수정: 색은 :root 변수, 내용은 각 <section> 안의 글자만 바꾸면 됩니다.
 -->
@@ -10,11 +10,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>안지희 · AI 업무혁신 AX 실무 강사 — 강의 섭외</title>
-<meta name="description" content="기업·기관 임직원의 반복 업무를 AI로 바꾸는 AX 실무 강의, 평생학습관·소상공인·중장년을 위한 디지털 전환 강의. 수업이 끝나면 수강생 손에 바로 쓰는 결과물이 남습니다. 2시간 특강부터 72시간 과정까지 맞춤 진행.">
+<meta name="description" content="AI 업무혁신·AX 실무 강사 안지희. 기업 임직원 업무 자동화부터 평생학습관·소상공인·중장년 AI 실습까지, 수업 후 바로 쓰는 결과물이 남는 맞춤형 AI 강의 안내.">
 <meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://ahnjihee-lecture.vercel.app/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="안지희 · AI 업무혁신 AX 실무 강사">
-<meta property="og:description" content="설명으로 끝나지 않고, 수업이 끝나면 수강생 손에 ‘바로 쓰는 결과물’이 남습니다. 기업·기관·평생학습관 강의 섭외 안내.">
+<meta property="og:site_name" content="안지희 · AI 업무혁신 AX 실무 강사">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="안지희 · AI 업무혁신 AX 실무 강사 — 강의 섭외">
+<meta property="og:description" content="AI 업무혁신·AX 실무 강사 안지희. 기업 임직원 업무 자동화부터 평생학습관·소상공인·중장년 AI 실습까지, 수업 후 바로 쓰는 결과물이 남는 맞춤형 AI 강의 안내.">
+<meta property="og:url" content="https://ahnjihee-lecture.vercel.app/">
+<meta property="og:image" content="https://ahnjihee-lecture.vercel.app/profile.jpg">
+<meta property="og:image:width" content="900">
+<meta property="og:image:height" content="1350">
+<meta property="og:image:alt" content="안지희 AI 업무혁신·AX 실무 강사 프로필 사진">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="안지희 · AI 업무혁신 AX 실무 강사 — 강의 섭외">
+<meta name="twitter:description" content="AI 업무혁신·AX 실무 강사 안지희. 기업 임직원 업무 자동화부터 평생학습관·소상공인·중장년 AI 실습까지, 수업 후 바로 쓰는 결과물이 남는 맞춤형 AI 강의 안내.">
+<meta name="twitter:image" content="https://ahnjihee-lecture.vercel.app/profile.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{
@@ -66,7 +79,7 @@ h1,h2,h3,h4{margin:0;color:var(--ink);letter-spacing:-.035em;line-height:1.28;fo
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:700;
   letter-spacing:.1em;color:var(--acc-dk);text-transform:uppercase}
 .eyebrow::before{content:"";width:28px;height:2px;background:var(--acc);flex:none}
-h1{margin-top:22px;font-size:clamp(1.85rem,4.3vw,3.35rem);line-height:1.24;letter-spacing:-.045em;
+h1{margin-top:22px;font-size:clamp(1.85rem,4.1vw,3.2rem);line-height:1.24;letter-spacing:-.045em;
   font-weight:800;color:var(--ink);max-width:19em}
 h1 .who{display:block;margin-bottom:18px;font-size:clamp(.95rem,1.5vw,1.06rem);
   font-weight:700;letter-spacing:.01em;color:var(--ink2)}
@@ -85,6 +98,29 @@ h1 mark{background:none;color:var(--acc-dk);box-shadow:inset 0 -.34em 0 var(--ac
 .btn-pri:hover{background:var(--acc-dk);color:#fff;transform:translateY(-1px)}
 .btn-sec{background:#fff;color:var(--ink);border:1px solid var(--line2)}
 .btn-sec:hover{border-color:var(--ink);color:var(--ink)}
+
+/* ───── 히어로 프로필 사진 ───── */
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) clamp(238px,26vw,330px);
+  grid-template-areas:"head photo" "body photo";gap:0 clamp(26px,3.6vw,56px);align-items:start}
+.hero-head{grid-area:head;min-width:0}
+.hero-body{grid-area:body;min-width:0}
+.hero-photo{grid-area:photo;margin:0;align-self:start}
+.hero-photo .frame{position:relative;border:1px solid var(--line);border-radius:20px;
+  overflow:hidden;background:#EDEEF0;aspect-ratio:4/5;
+  box-shadow:0 30px 64px -46px rgba(34,34,34,.6)}
+.hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.hero-photo figcaption{margin-top:13px;display:flex;align-items:flex-start;gap:9px;
+  font-size:.755rem;line-height:1.55;color:var(--muted);letter-spacing:-.005em}
+.hero-photo figcaption::before{content:"";flex:none;width:2px;height:15px;margin-top:2px;background:var(--acc)}
+@media (max-width:1000px){
+  .hero-in{grid-template-columns:minmax(0,1fr) clamp(198px,26vw,250px);gap:0 clamp(20px,2.6vw,32px)}
+}
+@media (max-width:760px){
+  .hero-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "body" "photo";gap:0}
+  .hero-photo{max-width:100%;margin-top:34px}
+  .hero-photo .frame{border-radius:16px;box-shadow:0 22px 44px -34px rgba(34,34,34,.55)}
+  .hero-photo figcaption{font-size:.73rem;margin-top:11px}
+}
 
 /* 강의 전 → 강의 후 */
 .ba-block{margin-top:clamp(44px,6vw,72px);border-top:2px solid var(--ink);padding-top:20px}
@@ -197,6 +233,20 @@ h1 mark{background:none;color:var(--acc-dk);box-shadow:inset 0 -.34em 0 var(--ac
 .creds b{display:block;font-size:.7rem;font-weight:800;letter-spacing:.14em;
   color:var(--acc-dk);margin-bottom:7px;text-transform:uppercase}
 
+/* ───── FAQ (AEO·GEO) ───── */
+.faq-list{border-top:1px solid var(--line2);max-width:54em}
+.faq-list>div{border-bottom:1px solid var(--line);padding:22px 0}
+.faq-list dt{display:grid;grid-template-columns:22px minmax(0,1fr);gap:11px;align-items:baseline;
+  font-size:1.02rem;font-weight:800;color:var(--ink);letter-spacing:-.025em;line-height:1.5}
+.faq-list dt .q{font-size:.78rem;font-weight:800;letter-spacing:.08em;color:var(--acc-dk)}
+.faq-list dd{margin:9px 0 0;display:grid;grid-template-columns:22px minmax(0,1fr);gap:11px;
+  font-size:.94rem;line-height:1.78;color:var(--ink2)}
+.faq-list dd .a{font-size:.78rem;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+@media (max-width:760px){
+  .faq-list dt{font-size:.97rem}
+  .faq-list dd{font-size:.9rem}
+}
+
 /* ───── 04 문의 ───── */
 .inquiry{padding:clamp(52px,7vw,92px) 0;background:var(--tint)}
 .inq-grid{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);
@@ -287,7 +337,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 44px}
   body{font-size:10.1pt;line-height:1.6;color:#333}
 
   /* 웹 전용 요소 */
-  .top,.acts,.btn-wide,.inq-note,.links .arw,.btn .arw,footer{display:none!important}
+  .top,.acts,.btn-wide,.inq-note,.links .arw,.btn .arw,footer,.faq{display:none!important}
   .print-only{display:block!important}
 
   .wrap{max-width:none;padding:0}
@@ -358,6 +408,15 @@ footer{border-top:1px solid var(--line);padding:26px 0 44px}
   a{color:inherit;text-decoration:none}
   .hero h1{max-width:none;font-size:2.5rem;line-height:1.22}
   .hero .lede{max-width:42em;font-size:1.04rem;margin-top:7mm}
+
+  /* 1페이지 히어로 프로필 사진 */
+  .hero-in{grid-template-columns:minmax(0,1fr) 40mm;
+    grid-template-areas:"head photo" "body photo";gap:0 7mm}
+  .hero-photo .frame{aspect-ratio:auto;border-radius:3mm;border-color:#E2E2E2;box-shadow:none}
+  .hero-photo img{height:60mm}
+  .hero-photo figcaption{display:none}
+  .hero-in h1{font-size:2.2rem;line-height:1.24}
+  .hero .lede{max-width:31em;font-size:1rem;margin-top:5mm}
   .outline{margin-top:11mm;padding:6mm 0}
   .ba li{padding:6mm 6mm 6.5mm}
   .ba .after{font-size:1.12rem}
@@ -369,6 +428,92 @@ footer{border-top:1px solid var(--line);padding:26px 0 44px}
 .print-only,.pfoot{display:none}
 
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://ahnjihee-lecture.vercel.app/#person",
+      "name": "안지희",
+      "alternateName": "Ahn Jihee",
+      "jobTitle": "AI 업무혁신 · AX 실무 강사",
+      "description": "기업·기관 임직원의 반복 업무를 AI로 바꾸는 AX 실무 강의와 평생학습관·소상공인·중장년 대상 디지털 전환 강의를 진행하는 강사. 수업이 끝나면 수강생 손에 바로 쓰는 결과물이 남는 실습형 강의를 설계합니다.",
+      "url": "https://ahnjihee-lecture.vercel.app/",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ahnjihee-lecture.vercel.app/profile.jpg",
+        "width": 900,
+        "height": 1350
+      },
+      "email": "mailto:cleoahn33@gmail.com",
+      "sameAs": [
+        "https://blog.naver.com/cleoahn"
+      ],
+      "knowsAbout": [
+        "생성형 AI 실무 교육",
+        "기업 AX 업무 자동화",
+        "AI 업무지시서·스킬 설계",
+        "AI 윤리 교육",
+        "KAC 커리어 코칭"
+      ],
+      "memberOf": [
+        {
+          "@type": "Organization",
+          "name": "한국AI윤리위원회",
+          "description": "AI윤리 교육위원"
+        },
+        {
+          "@type": "Organization",
+          "name": "㈜상상우리",
+          "description": "상상파트너스 1기"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ahnjihee-lecture.vercel.app/#faq",
+      "url": "https://ahnjihee-lecture.vercel.app/#faq",
+      "name": "안지희 AI 강사 자주 묻는 질문",
+      "inLanguage": "ko",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "안지희 AI 강사는 어떤 기업·기관 강의를 진행하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기업·기관 임직원에게는 반복 업무를 AI로 바꾸는 AX 실무 강의를, 평생학습관·소상공인·중장년에게는 내 일과 가게에 바로 쓰는 디지털 전환 강의를 진행합니다. 서울시민대학 동남권캠퍼스, 수원시 평생학습관, 성남·서대문 여성인력개발센터, 관악복합평생교육센터, 강원콘텐츠코리아랩 등에서 출강했습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "강의 시간과 커리큘럼은 맞춤 구성이 가능한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "가능합니다. 2시간 특강부터 4시간 워크숍, 다회차 코칭, 72시간 과정까지 대상과 목적에 맞춰 설계합니다. 사전 협의에서 교육 대상·인원·목적을 확인한 뒤 커리큘럼을 맞춤 구성합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "비전공자·중장년·소상공인도 따라갈 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "따라올 수 있도록 설계합니다. 왕초보 눈높이 실습으로 첫 화면에서 결과물까지 한 번에 진행하고, 참석 인원에 맞춘 순회 코칭으로 문구·이미지·안내문처럼 내 일과 가게에 바로 쓰는 결과물을 완성합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "강의 섭외 및 견적 문의는 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기관명, 교육 대상, 희망 시간·일정, 예산·장소 4가지를 cleoahn33@gmail.com으로 보내 주시면 대상과 목적에 맞춘 과정안과 함께 회신드립니다. 1분 문의 버튼을 누르면 4가지 항목이 채워진 메일 작성 화면이 열립니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -388,13 +533,25 @@ footer{border-top:1px solid var(--line);padding:26px 0 44px}
 <main id="top">
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">AI 업무혁신 · AX 실무 강사</p>
+    <div class="hero-in">
+    <div class="hero-head">
+      <p class="eyebrow">AI 업무혁신 · AX 실무 강사</p>
 
-    <h1>
-      <span class="who">안지희 <em>Ahn Jihee</em></span>
-      설명으로 끝나지 않고, 수업이 끝나면 수강생 손에 <mark>‘바로 쓰는 결과물’</mark>이 남습니다
-    </h1>
+      <h1>
+        <span class="who">안지희 <em>Ahn Jihee</em></span>
+        설명으로 끝나지 않고, 수업이 끝나면 수강생 손에 <mark>‘바로 쓰는 결과물’</mark>이 남습니다
+      </h1>
+    </div>
 
+    <figure class="hero-photo">
+      <div class="frame">
+        <img src="profile.jpg" width="900" height="1350" fetchpriority="high" decoding="async"
+             alt="안지희 AI 업무혁신·AX 실무 강사 프로필 사진 — 회색 정장 차림으로 두 팔을 포개고 서 있는 모습">
+      </div>
+      <figcaption><span>2023년부터 성인·직장인 AI 실습 강의<br>서울시민대학·평생학습관·교육기관 출강</span></figcaption>
+    </figure>
+
+    <div class="hero-body">
     <p class="lede">
       기업 HR·지자체·평생학습관 담당자를 위한 강의 안내입니다.
       임직원에게는 <b>내 반복 업무를 AI로 바꾸는 방법</b>을, 성인 학습자·소상공인에게는
@@ -406,6 +563,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 44px}
       <a class="btn btn-pri" href="#inquiry">1분 만에 강의 문의하기 <span class="arw" aria-hidden="true">→</span></a>
       <a class="btn btn-sec" href="#tracks">맞춤 트랙 보기 <span class="arw" aria-hidden="true">↓</span></a>
     </div>
+    </div><!-- /hero-body -->
+    </div><!-- /hero-in -->
 
     <div class="ba-block" id="outcomes">
       <div class="ba-head">
@@ -565,6 +724,37 @@ footer{border-top:1px solid var(--line);padding:26px 0 44px}
         수원대학교 호텔관광경영학과 졸업 · 동 대학원 호텔관광경영학과 석사과정 수료
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ───── FAQ ───── -->
+<section class="sec faq" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="num">FAQ</span>
+        <h2>자주 묻는 질문</h2>
+      </div>
+      <p>강의를 알아보실 때 가장 많이 받는 질문입니다. <b>답을 찾지 못하셨다면</b> 메일로 바로 물어보세요.</p>
+    </div>
+    <dl class="faq-list">
+      <div>
+        <dt><span class="q" aria-hidden="true">Q</span><span>안지희 AI 강사는 어떤 기업·기관 강의를 진행하나요?</span></dt>
+        <dd><span class="a" aria-hidden="true">A</span><span>기업·기관 임직원에게는 반복 업무를 AI로 바꾸는 AX 실무 강의를, 평생학습관·소상공인·중장년에게는 내 일과 가게에 바로 쓰는 디지털 전환 강의를 진행합니다. 서울시민대학 동남권캠퍼스, 수원시 평생학습관, 성남·서대문 여성인력개발센터, 관악복합평생교육센터, 강원콘텐츠코리아랩 등에서 출강했습니다.</span></dd>
+      </div>
+      <div>
+        <dt><span class="q" aria-hidden="true">Q</span><span>강의 시간과 커리큘럼은 맞춤 구성이 가능한가요?</span></dt>
+        <dd><span class="a" aria-hidden="true">A</span><span>가능합니다. 2시간 특강부터 4시간 워크숍, 다회차 코칭, 72시간 과정까지 대상과 목적에 맞춰 설계합니다. 사전 협의에서 교육 대상·인원·목적을 확인한 뒤 커리큘럼을 맞춤 구성합니다.</span></dd>
+      </div>
+      <div>
+        <dt><span class="q" aria-hidden="true">Q</span><span>비전공자·중장년·소상공인도 따라갈 수 있나요?</span></dt>
+        <dd><span class="a" aria-hidden="true">A</span><span>따라올 수 있도록 설계합니다. 왕초보 눈높이 실습으로 첫 화면에서 결과물까지 한 번에 진행하고, 참석 인원에 맞춘 순회 코칭으로 문구·이미지·안내문처럼 내 일과 가게에 바로 쓰는 결과물을 완성합니다.</span></dd>
+      </div>
+      <div>
+        <dt><span class="q" aria-hidden="true">Q</span><span>강의 섭외 및 견적 문의는 어떻게 하나요?</span></dt>
+        <dd><span class="a" aria-hidden="true">A</span><span>기관명, 교육 대상, 희망 시간·일정, 예산·장소 4가지를 cleoahn33@gmail.com으로 보내 주시면 대상과 목적에 맞춘 과정안과 함께 회신드립니다. 1분 문의 버튼을 누르면 4가지 항목이 채워진 메일 작성 화면이 열립니다.</span></dd>
+      </div>
+    </dl>
   </div>
 </section>
 
