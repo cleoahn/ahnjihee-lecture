@@ -26,6 +26,19 @@
 - 사진: `profile.jpg`를 같은 이름으로 바꿔 올리면 됩니다 (2:3 세로 비율 권장).
 - 인쇄용: `@media print` 블록
 
+## 다시 빌드하기
+
+원본은 `downloads/안지희_강의섭외_웹페이지.html`(사진 base64 내장 단일 파일)이고, 배포본은 여기서 생성합니다.
+
+```
+python3 build.py        # 원본 + 인쇄용 CSS → index.html
+python3 render.py       # 데스크톱 1200·모바일 390 스크린샷 + 넘칭 진단 + preview.pdf
+python3 pdf_build.py    # downloads/안지희_강의섭외_안내서.pdf (A4 4쪽, 페이지 번호 포함)
+```
+
+- 이 샌드박스에는 Chromium 실행에 필요한 시스템 라이브러리가 없어서, `/workspace/.tmplibs/root/usr/lib/x86_64-linux-gnu`를 `LD_LIBRARY_PATH`로 지정해야 합니다.
+  예: `LD_LIBRARY_PATH=/workspace/.tmplibs/root/usr/lib/x86_64-linux-gnu python3 pdf_build.py`
+
 ## 문의
 
 cleoahn33@gmail.com · https://blog.naver.com/cleoahn
