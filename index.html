@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<!--
+  안지희 강의 섭외용 웹페이지 — 기업 HR · 지자체·평생학습관 · 교육기관 담당자 대상
+  · 단일 HTML 파일 (CSS 내장, 자바스크립트 없음, 이미지 없음)
+  · 색: 화이트 #FFFFFF · 코랄 #FF385C · 차콜 #222222 · 라이트 그레이 #F7F7F7
+  · 수정: 색은 :root 변수, 내용은 각 <section> 안의 글자만 바꾸면 됩니다.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>안지희 · AI 업무혁신 AX 실무 강사 — 강의 섭외</title>
+<meta name="description" content="기업·기관 임직원의 반복 업무를 AI로 바꾸는 AX 실무 강의, 평생학습관·소상공인·중장년을 위한 디지털 전환 강의. 수업이 끝나면 수강생 손에 바로 쓰는 결과물이 남습니다. 2시간 특강부터 72시간 과정까지 맞춤 진행.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="안지희 · AI 업무혁신 AX 실무 강사">
+<meta property="og:description" content="설명으로 끝나지 않고, 수업이 끝나면 수강생 손에 ‘바로 쓰는 결과물’이 남습니다. 기업·기관·평생학습관 강의 섭외 안내.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --ink:#222222;
+  --ink2:#3F3F3F;
+  --muted:#717171;
+  --line:#EBEBEB;
+  --line2:#DCDCDC;
+  --tint:#F7F7F7;
+  --acc:#FF385C;
+  --acc-dk:#D91C48;
+  --acc-soft:#FFF1F3;
+  --maxw:1200px;
+  --font:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","맑은 고딕","Malgun Gothic",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  margin:0;background:#fff;color:var(--ink2);
+  font-family:var(--font);font-size:17px;line-height:1.75;
+  word-break:keep-all;overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;letter-spacing:-.01em;
+}
+::selection{background:var(--acc-soft);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+b,strong{color:var(--ink);font-weight:700}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+h1,h2,h3,h4{margin:0;color:var(--ink);letter-spacing:-.035em;line-height:1.28;font-weight:800}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+
+/* ───── 상단 바 ───── */
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
+  backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);
+  border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:66px}
+.brand{display:flex;align-items:baseline;gap:10px;min-width:0}
+.brand b{font-size:1.04rem;font-weight:800;letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+.brand span{font-size:.78rem;color:var(--muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav{display:flex;align-items:center;gap:2px;min-width:0}
+.nav a{font-size:.86rem;font-weight:600;color:var(--ink2);padding:8px 13px;border-radius:8px;white-space:nowrap;transition:background .15s,color .15s}
+.nav a:hover{background:var(--tint);color:var(--ink)}
+.nav a.cta{background:var(--acc);color:#fff;padding:9px 17px;border-radius:999px;font-weight:700;margin-left:6px}
+.nav a.cta:hover{background:var(--acc-dk);color:#fff}
+
+/* ───── 히어로 ───── */
+.hero{padding:clamp(40px,6vw,76px) 0 clamp(30px,4vw,48px)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:700;
+  letter-spacing:.1em;color:var(--acc-dk);text-transform:uppercase}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--acc);flex:none}
+h1{margin-top:22px;font-size:clamp(1.85rem,4.3vw,3.35rem);line-height:1.24;letter-spacing:-.045em;
+  font-weight:800;color:var(--ink);max-width:19em}
+h1 .who{display:block;margin-bottom:18px;font-size:clamp(.95rem,1.5vw,1.06rem);
+  font-weight:700;letter-spacing:.01em;color:var(--ink2)}
+h1 .who em{font-style:normal;margin-left:8px;font-size:.86em;font-weight:600;
+  letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+h1 mark{background:none;color:var(--acc-dk);box-shadow:inset 0 -.34em 0 var(--acc-soft);padding:0 .04em}
+.lede{margin-top:26px;font-size:clamp(1rem,1.6vw,1.14rem);line-height:1.78;color:var(--ink2);
+  max-width:34em;letter-spacing:-.015em}
+.lede b{font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-size:.98rem;font-weight:700;letter-spacing:-.01em;padding:16px 26px;border-radius:12px;
+  transition:background .15s,transform .15s,box-shadow .15s}
+.btn .arw{font-weight:800}
+.btn-pri{background:var(--acc);color:#fff;box-shadow:0 12px 26px -16px rgba(255,56,92,.95)}
+.btn-pri:hover{background:var(--acc-dk);color:#fff;transform:translateY(-1px)}
+.btn-sec{background:#fff;color:var(--ink);border:1px solid var(--line2)}
+.btn-sec:hover{border-color:var(--ink);color:var(--ink)}
+
+/* 강의 전 → 강의 후 */
+.ba-block{margin-top:clamp(44px,6vw,72px);border-top:2px solid var(--ink);padding-top:20px}
+.ba-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 20px}
+.ba-num{display:block;font-size:.72rem;font-weight:800;letter-spacing:.18em;color:var(--acc-dk);margin-bottom:7px}
+.ba-head h2{font-size:1.02rem;font-weight:800;letter-spacing:-.02em}
+.ba-head h2 span{color:var(--acc);font-weight:800;margin:0 5px}
+.ba-head p{font-size:.84rem;color:var(--muted)}
+.ba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,22px);margin-top:22px}
+.ba li{background:#fff;border:1px solid var(--line);padding:22px 22px 24px;
+  display:flex;flex-direction:column;align-items:flex-start}
+.ba .lab{display:block;font-size:.66rem;font-weight:800;letter-spacing:.16em;
+  color:var(--muted);text-transform:uppercase}
+.ba .before{font-size:.95rem;line-height:1.55;color:var(--muted);
+  text-decoration:line-through;text-decoration-color:#CFCFCF;text-decoration-thickness:1px}
+.ba .before .lab{margin-bottom:5px}
+.ba .arw{color:var(--acc);font-weight:800;font-size:1rem;line-height:1;margin:12px 0 10px}
+.ba .after{font-size:1.03rem;font-weight:800;color:var(--ink);line-height:1.5;letter-spacing:-.025em}
+.ba .after .lab{color:var(--acc-dk);margin-bottom:5px}
+.ba .note{margin-top:11px;font-size:.8rem;line-height:1.55;color:var(--ink2);
+  border-left:2px solid var(--acc);padding-left:9px}
+
+/* 출강 한 줄 */
+.outline{border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);
+  margin-top:clamp(34px,4.6vw,52px);padding:14px 0;
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.outline .k{font-size:.7rem;font-weight:800;letter-spacing:.14em;color:var(--acc-dk);text-transform:uppercase;flex:none}
+.outline p{font-size:.84rem;line-height:1.7;color:var(--muted)}
+
+/* ───── 섹션 공통 ───── */
+.sec{padding:clamp(50px,6.4vw,86px) 0}
+.sec.alt{background:var(--tint)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.94fr);
+  gap:12px 48px;align-items:end;border-top:2px solid var(--ink);padding-top:20px;
+  margin-bottom:clamp(28px,3.6vw,44px)}
+.sec-head .num{display:block;font-size:.76rem;font-weight:800;letter-spacing:.18em;color:var(--acc-dk);margin-bottom:10px}
+.sec-head h2{font-size:clamp(1.42rem,3vw,2.06rem);letter-spacing:-.045em}
+.sec-head p{font-size:.94rem;line-height:1.78;color:var(--ink2)}
+.sec-head p b{font-weight:700}
+
+/* ───── 02 트랙 ───── */
+.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+.track{background:#fff;border:1px solid var(--line);border-top:3px solid var(--ink);
+  padding:clamp(24px,2.6vw,32px);display:flex;flex-direction:column}
+.track.b{border-top-color:var(--acc)}
+.tk-k{font-size:.68rem;font-weight:800;letter-spacing:.18em;color:var(--acc-dk);text-transform:uppercase}
+.track h3{margin-top:10px;font-size:clamp(1.12rem,1.9vw,1.34rem);line-height:1.4;letter-spacing:-.03em}
+.tk-who{margin-top:12px;font-size:.86rem;line-height:1.65;color:var(--ink2)}
+.tk-who b{font-weight:700}
+.track ul{margin-top:20px;border-top:1px solid var(--line)}
+.track li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;
+  padding:13px 0;border-bottom:1px solid var(--line)}
+.track li .n{font-size:.72rem;font-weight:800;color:var(--acc-dk);letter-spacing:.04em;padding-top:.28em}
+.track li b{display:block;font-size:.93rem;font-weight:700;line-height:1.5;letter-spacing:-.02em}
+.track li span{display:block;margin-top:2px;font-size:.84rem;line-height:1.6;color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:20px}
+.chips span{font-size:.78rem;font-weight:600;color:var(--ink2);background:var(--tint);
+  border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.track.b .chips span{background:var(--acc-soft);border-color:#FFD9DF;color:var(--acc-dk)}
+
+/* 대표 과정 */
+.course{margin-top:clamp(22px,2.6vw,30px);background:var(--ink);color:#fff;
+  padding:clamp(26px,3.4vw,42px)}
+.course-k{font-size:.7rem;font-weight:800;letter-spacing:.16em;color:#FF8FA3;text-transform:uppercase}
+.course h3{margin-top:12px;color:#fff;font-size:clamp(1.2rem,2.5vw,1.6rem);
+  letter-spacing:-.035em;line-height:1.35}
+.course-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.course-step{border-top:1px solid rgba(255,255,255,.24);padding-top:13px}
+.course-step .t{display:block;font-size:.72rem;font-weight:800;letter-spacing:.12em;
+  color:#FF8FA3;text-transform:uppercase}
+.course-step b{display:block;margin-top:6px;color:#fff;font-size:.96rem;font-weight:700;line-height:1.5}
+.course-step span{display:block;margin-top:4px;font-size:.8rem;color:rgba(255,255,255,.7);line-height:1.6}
+.course-get{margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.24);
+  font-size:.88rem;color:rgba(255,255,255,.84);line-height:1.75}
+.course-get b{color:#fff;font-weight:700}
+.course-fit{margin-top:18px;background:rgba(255,56,92,.14);border-left:3px solid var(--acc);
+  padding:14px 18px;font-size:.9rem;line-height:1.7;color:#fff;font-weight:600;letter-spacing:-.015em}
+
+/* ───── 03 신뢰 ───── */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.stats li{padding:24px 22px;border-left:1px solid var(--line)}
+.stats li:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:800;color:var(--ink);
+  letter-spacing:-.045em;line-height:1.15;font-variant-numeric:tabular-nums}
+.stats b i{font-style:normal;color:var(--acc)}
+.stats span{display:block;margin-top:8px;font-size:.83rem;color:var(--muted);line-height:1.55}
+.stat-note{margin-top:11px;font-size:.76rem;color:var(--muted)}
+.orgs{margin-top:clamp(30px,3.8vw,44px)}
+.sub-t{font-size:.7rem;font-weight:800;letter-spacing:.16em;color:var(--acc-dk);text-transform:uppercase}
+.orgs ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line);margin-top:12px}
+.orgs li{background:#fff;padding:13px 16px;font-size:.9rem;line-height:1.5;
+  color:var(--ink);font-weight:700;display:flex;flex-direction:column;
+  justify-content:center;min-height:62px;letter-spacing:-.02em;word-break:normal;overflow-wrap:anywhere}
+.orgs li span{display:block;margin-top:2px;font-size:.77rem;font-weight:500;
+  color:var(--muted);letter-spacing:-.01em}
+.orgs li:last-child{grid-column:span 2}
+.career{margin-top:clamp(30px,3.8vw,44px)}
+.career ol{border-top:1px solid var(--line2);margin-top:12px}
+.career li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;
+  padding:16px 0;border-bottom:1px solid var(--line)}
+.career li .n{font-size:.78rem;font-weight:800;color:var(--acc-dk);letter-spacing:.04em;padding-top:.35em;
+  font-variant-numeric:tabular-nums}
+.career li b{display:block;font-size:.98rem;font-weight:800;line-height:1.5;letter-spacing:-.025em}
+.career li span{display:block;margin-top:3px;font-size:.87rem;line-height:1.65;color:var(--ink2)}
+.creds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 44px;
+  margin-top:clamp(28px,3.4vw,40px);padding-top:22px;border-top:2px solid var(--ink)}
+.creds div{font-size:.87rem;line-height:1.78;color:var(--ink2)}
+.creds b{display:block;font-size:.7rem;font-weight:800;letter-spacing:.14em;
+  color:var(--acc-dk);margin-bottom:7px;text-transform:uppercase}
+
+/* ───── 04 문의 ───── */
+.inquiry{padding:clamp(52px,7vw,92px) 0;background:var(--tint)}
+.inq-grid{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);
+  gap:clamp(26px,3.4vw,52px);align-items:start;border-top:2px solid var(--ink);padding-top:26px}
+.inq-l .num{display:block;font-size:.76rem;font-weight:800;letter-spacing:.18em;color:var(--acc-dk);margin-bottom:10px}
+.inq-l h2{font-size:clamp(1.5rem,3.2vw,2.14rem);letter-spacing:-.045em}
+.inq-l .cv{margin-top:16px;font-size:.96rem;line-height:1.8;color:var(--ink2);max-width:32em}
+.inq-l .cv b{font-weight:700}
+.form-box{margin-top:26px;background:#fff;border:1px solid var(--line);padding:22px 24px 24px}
+.form-box .fb-t{font-size:.72rem;font-weight:800;letter-spacing:.14em;color:var(--acc-dk);text-transform:uppercase}
+.form-box ol{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px}
+.form-box li{border-top:1px solid var(--line2);padding-top:10px;min-width:0}
+.form-box li .n{display:block;font-size:.7rem;font-weight:800;letter-spacing:.1em;
+  color:var(--acc);margin-bottom:2px;font-variant-numeric:tabular-nums}
+.form-box li b{display:block;font-size:.95rem;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.form-box li span{display:block;margin-top:3px;font-size:.8rem;line-height:1.6;color:var(--muted)}
+.btn-wide{width:100%;margin-top:22px}
+.inq-note{margin-top:12px;font-size:.78rem;line-height:1.65;color:var(--muted)}
+.inq-r{border-left:1px solid var(--line);padding-left:clamp(20px,3vw,40px)}
+@media (max-width:860px){.inq-r{border-left:0;padding-left:0}}
+.inq-r .sub-t{display:block}
+.links{margin-top:12px}
+.links a{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:17px 0;border-bottom:1px solid var(--line);transition:border-color .15s}
+.links a:first-child{border-top:1px solid var(--line)}
+.links a:hover{border-color:var(--acc)}
+.links .lab{font-size:.7rem;font-weight:800;letter-spacing:.13em;color:var(--muted);
+  display:block;margin-bottom:3px;text-transform:uppercase}
+.links .val{font-size:.98rem;font-weight:700;color:var(--ink);letter-spacing:-.01em;
+  word-break:break-all;line-height:1.45}
+.links .sub{display:block;font-size:.78rem;color:var(--ink2);margin-top:3px;font-weight:500}
+.links .arw{flex:none;color:var(--acc);font-weight:800;font-size:1rem}
+.inq-r p.pv{margin-top:16px;font-size:.82rem;line-height:1.72;color:var(--muted)}
+
+/* ───── 푸터 ───── */
+footer{border-top:1px solid var(--line);padding:26px 0 44px}
+.foot{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
+.foot p{font-size:.79rem;color:var(--muted);line-height:1.6}
+.foot b{font-size:.86rem;color:var(--ink);font-weight:700}
+
+/* ───── 반응형 ───── */
+@media (max-width:1000px){
+  .orgs ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:920px){
+  .sec-head{grid-template-columns:minmax(0,1fr);gap:10px}
+  .ba{grid-template-columns:minmax(0,1fr);gap:12px}
+  .tracks{grid-template-columns:minmax(0,1fr)}
+  .inq-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  body{font-size:16.5px}
+  .wrap{padding:0 20px}
+  .nav a:not(.cta){display:none}
+  .brand span{display:none}
+  h1{margin-top:18px}
+  .acts{gap:10px}
+  .btn{width:100%;padding:15px 20px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats li{padding:18px 16px}
+  .stats li:nth-child(odd){border-left:0;padding-left:0}
+  .stats li:nth-child(n+3){border-top:1px solid var(--line)}
+  .orgs ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .orgs li{min-height:0;font-size:.86rem;padding:12px 13px}
+  .orgs li span{font-size:.74rem}
+  .course-steps{grid-template-columns:minmax(0,1fr);gap:14px}
+  .creds{grid-template-columns:minmax(0,1fr);gap:18px}
+  .form-box ol{grid-template-columns:minmax(0,1fr);gap:12px}
+  .ba li{padding:20px 20px 22px}
+  .outline{gap:4px 10px}
+  .career li{grid-template-columns:30px minmax(0,1fr);gap:12px}
+}
+@media (max-width:400px){
+  .wrap{padding:0 18px}
+  .chips span{font-size:.74rem;padding:4px 10px}
+  .form-box{padding:18px 18px 20px}
+  .stats b{font-size:1.45rem}
+}
+
+/* ═══════════════════════════════════════════════════════════
+   인쇄 · PDF 출력용 (화면 표시에는 영향이 없습니다)
+   ═══════════════════════════════════════════════════════════ */
+@page{size:A4;margin:14mm 13mm 16mm}
+
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html{scroll-padding-top:0;scroll-behavior:auto}
+  body{font-size:10.1pt;line-height:1.6;color:#333}
+
+  /* 웹 전용 요소 */
+  .top,.acts,.btn-wide,.inq-note,.links .arw,.btn .arw,footer{display:none!important}
+  .print-only{display:block!important}
+
+  .wrap{max-width:none;padding:0}
+  .hero{padding:0 0 3mm}
+  .sec,.inquiry{padding:0}
+
+  /* 큰 단락은 새 페이지에서 시작 */
+  .sec,.inquiry{break-before:page;page-break-before:always}
+
+  /* 제목이 페이지 끝에 홀로 남지 않게 */
+  h1,h2,h3,.sec-head,.ba-head,.sub-t,.track h3,.course h3{break-after:avoid;page-break-after:avoid}
+
+  /* 카드가 페이지 경계에서 쪼개지지 않게 */
+  .ba li,.track,.course,.course-step,.orgs li,.creds>div,.career li,.stats li,
+  .form-box,.form-box li,.inq-grid,.outline,.course-get,.course-fit{
+    break-inside:avoid;page-break-inside:avoid}
+
+  /* 그리드 폭 고정 (인쇄 폭에서 미디어쿼리로 한 줄이 되는 것 방지) */
+  .ba{grid-template-columns:repeat(3,minmax(0,1fr));gap:3.5mm}
+  .ba li{padding:4mm 4mm 4.5mm}
+  .tracks{grid-template-columns:repeat(2,minmax(0,1fr));gap:4.5mm}
+  .track{padding:5mm}
+  .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .orgs ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .creds{grid-template-columns:repeat(2,minmax(0,1fr));gap:4mm 8mm}
+  .inq-grid{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:7mm}
+  .form-box ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+  /* 배경 처리 */
+  .sec.alt{background:#fff}
+  .inquiry{background:#F7F7F7;padding:6mm;margin:0 -1mm}
+  .course{background:#222222}
+
+  .sec-head{margin-bottom:3mm;padding-top:3mm}
+  .ba-block{margin-top:9mm}
+  .orgs,.career{margin-top:5mm}
+  .creds{margin-top:5mm;padding-top:4mm}
+
+  /* 02 · 03 섹션이 한 장에 정확히 들어가도록 여백 압축 */
+  .track{padding:4.5mm}
+  .track li{padding:10px 0}
+  .course{padding:6mm}
+  .course-steps{margin-top:5mm}
+  .course-get{margin-top:4mm;padding-top:4mm}
+  .course-fit{margin-top:4mm;padding:4mm 5mm}
+  .career li{padding:13px 0}
+  .stats li{padding:20px 18px}
+  .orgs li{word-break:keep-all}
+
+  /* 04 문의 페이지 */
+  .inquiry{padding:9mm 9mm 11mm}
+  .inq-l h2{font-size:2.15rem;margin-top:2mm}
+  .inq-l .cv{font-size:1.02rem;margin-top:7mm}
+  .form-box{padding:9mm;margin-top:9mm}
+  .form-box ol{margin-top:7mm;gap:7mm}
+  .form-box li{padding-top:12px}
+  .links{margin-top:5mm}
+  .links a{padding:29px 0}
+  .links .val{font-size:1.05rem}
+  .inq-r p.pv{margin-top:9mm;font-size:.88rem}
+
+  /* 페이지마다 반복되는 하단 푸터 */
+  .pfoot{display:flex!important;position:fixed;bottom:0;left:0;right:0;
+    justify-content:space-between;align-items:baseline;gap:6mm;
+    border-top:1px solid #E6E6E6;padding-top:4pt;
+    font-size:7.6pt;font-weight:500;color:#6E6E6E;letter-spacing:0}
+
+  a{color:inherit;text-decoration:none}
+  .hero h1{max-width:none;font-size:2.5rem;line-height:1.22}
+  .hero .lede{max-width:42em;font-size:1.04rem;margin-top:7mm}
+  .outline{margin-top:11mm;padding:6mm 0}
+  .ba li{padding:6mm 6mm 6.5mm}
+  .ba .after{font-size:1.12rem}
+  .ba .before{font-size:1rem}
+  .ba .note{font-size:.86rem;margin-top:13px}
+  .print-only{margin-top:5mm!important;padding-top:4mm;border-top:1px solid #DCDCDC;
+    font-size:.9rem!important;font-weight:700;color:#222!important;letter-spacing:-.01em}
+}
+.print-only,.pfoot{display:none}
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top"><b>안지희</b><span>AI 업무혁신 · AX 실무 강사</span></a>
+    <nav class="nav" aria-label="페이지 이동">
+      <a href="#outcomes">강의 후 남는 것</a>
+      <a href="#tracks">커리큘럼</a>
+      <a href="#proof">경력·지표</a>
+      <a class="cta" href="#inquiry">강의 문의</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ───── 히어로 ───── -->
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">AI 업무혁신 · AX 실무 강사</p>
+
+    <h1>
+      <span class="who">안지희 <em>Ahn Jihee</em></span>
+      설명으로 끝나지 않고, 수업이 끝나면 수강생 손에 <mark>‘바로 쓰는 결과물’</mark>이 남습니다
+    </h1>
+
+    <p class="lede">
+      기업 HR·지자체·평생학습관 담당자를 위한 강의 안내입니다.
+      임직원에게는 <b>내 반복 업무를 AI로 바꾸는 방법</b>을, 성인 학습자·소상공인에게는
+      <b>내 일과 가게에 바로 쓰는 결과물</b>을 만들어 드립니다.
+      모두 실습으로 진행하고, 2시간 특강부터 72시간 과정까지 대상과 목적에 맞춰 설계합니다.
+    </p>
+
+    <div class="acts">
+      <a class="btn btn-pri" href="#inquiry">1분 만에 강의 문의하기 <span class="arw" aria-hidden="true">→</span></a>
+      <a class="btn btn-sec" href="#tracks">맞춤 트랙 보기 <span class="arw" aria-hidden="true">↓</span></a>
+    </div>
+
+    <div class="ba-block" id="outcomes">
+      <div class="ba-head">
+        <div>
+          <span class="ba-num">01</span>
+          <h2>강의 전 <span aria-hidden="true">→</span> 강의 후</h2>
+        </div>
+        <p>수강생에게 실제로 남는 변화</p>
+      </div>
+      <ul class="ba">
+        <li>
+          <p class="before"><span class="lab">Before</span>막막한 AI 입문</p>
+          <p class="arw" aria-hidden="true">↓</p>
+          <p class="after"><span class="lab">After</span>내 반복 업무 1개를 AI 업무지시서로 완성</p>
+        </li>
+        <li>
+          <p class="before"><span class="lab">Before</span>수작업 보고·문서 작성</p>
+          <p class="arw" aria-hidden="true">↓</p>
+          <p class="after"><span class="lab">After</span>업무 구조화 + AI 자동화 흐름 설계</p>
+          <p class="note">사내 실적보고 4시간 → 30분 개선 실증</p>
+        </li>
+        <li>
+          <p class="before"><span class="lab">Before</span>오류·보안 걱정</p>
+          <p class="arw" aria-hidden="true">↓</p>
+          <p class="after"><span class="lab">After</span>사람 중심 검증 기준 + AI 윤리·정보보호 체크리스트 정착</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="outline">
+      <span class="k">출강</span>
+      <p>서울시민대학 동남권캠퍼스 · 수원시 평생학습관 · 성남·서대문 여성인력개발센터 · 관악복합평생교육센터 · 강원콘텐츠코리아랩</p>
+    </div>
+  </div>
+</section>
+
+<!-- ───── 02 트랙 ───── -->
+<section class="sec alt" id="tracks">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="num">02</span>
+        <h2>타깃별 2트랙 커리큘럼</h2>
+      </div>
+      <p>같은 AI 교육이라도 <b>출발점이 다릅니다.</b> 임직원의 업무 개선과 성인 학습자의 첫 결과물, 두 트랙으로 나눠 설계했습니다.</p>
+    </div>
+
+    <div class="tracks">
+      <article class="track a">
+        <p class="tk-k">Track A</p>
+        <h3>기업·기관 임직원<br>AX 실무</h3>
+        <p class="tk-who"><b>대상</b> · 팀장 · 실무자 · 관리자</p>
+        <ul>
+          <li><span class="n">01</span><span><b>반복 업무 구조화</b><span>내 업무를 나누고, AI에게 맡길 일을 정하기</span></span></li>
+          <li><span class="n">02</span><span><b>보고·문서 자동화</b><span>실적보고·회의자료·요약의 흐름 설계</span></span></li>
+          <li><span class="n">03</span><span><b>AI 업무비서·스킬 설계</b><span>사내에서 다시 쓰는 업무 레시피 만들기</span></span></li>
+          <li><span class="n">04</span><span><b>AI 윤리·검증</b><span>결과 검증·정보보호·저작권 기준 세우기</span></span></li>
+        </ul>
+        <div class="chips">
+          <span>2시간 특강</span><span>4시간 워크숍</span><span>다회차 코칭</span>
+        </div>
+      </article>
+
+      <article class="track b">
+        <p class="tk-k">Track B</p>
+        <h3>평생학습관·소상공인<br>중장년 디지털 전환</h3>
+        <p class="tk-who"><b>대상</b> · 성인 학습자 · 1인기업 · 소상공인</p>
+        <ul>
+          <li><span class="n">01</span><span><b>왕초보 눈높이 실습</b><span>첫 화면에서 결과물까지 한 번에 따라오기</span></span></li>
+          <li><span class="n">02</span><span><b>내 일·가게에 바로 쓰는 홍보물</b><span>문구·이미지·안내문 한 번에 만들기</span></span></li>
+          <li><span class="n">03</span><span><b>한 장 웹페이지 완성</b><span>내 가게·내 소개를 페이지 하나로 만들기</span></span></li>
+          <li><span class="n">04</span><span><b>코칭 기반 실행 설계</b><span>수업 뒤에 무엇을 계속할지 정하기</span></span></li>
+        </ul>
+        <div class="chips">
+          <span>2시간 원데이</span><span>정규 과정</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="course">
+      <p class="course-k">대표 과정 · 기본 2시간 · 협의 맞춤 구성</p>
+      <h3>AI 업무혁신 — 내 일에서 AI가 할 일 찾기</h3>
+      <div class="course-steps">
+        <div class="course-step">
+          <span class="t">1교시 · 55분</span>
+          <b>내 일에서 AI가 할 일을 찾는다</b>
+          <span>지금 내 업무에서 바뀌는 것</span>
+        </div>
+        <div class="course-step">
+          <span class="t">2교시 · 55분</span>
+          <b>AI에게 일을 시키는 기준을 만든다</b>
+          <span>업무지시서를 직접 만들어 보기</span>
+        </div>
+        <div class="course-step">
+          <span class="t">정리 · 10분</span>
+          <b>교육이 끝난 뒤 2주 실행 계획</b>
+          <span>내 업무에 붙여 보기</span>
+        </div>
+      </div>
+      <p class="course-get">
+        <b>수강생이 가져가는 결과물</b> — 내 업무 AI 적용 지도 1장 · AI 업무지시서 1개 · 2주 실행 체크리스트
+      </p>
+      <p class="course-fit">사전 협의 시 교육 대상과 목적을 확인해 시간(2~72시간)과 커리큘럼을 맞춤 진행합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ───── 03 신뢰 ───── -->
+<section class="sec" id="proof">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="num">03</span>
+        <h2>검증된 숫자와 압축 경력</h2>
+      </div>
+      <p>확인된 실적만 적었습니다. <b>기관별 출강 내역과 수강생 결과물 예시</b>는 문의하실 때 함께 안내드립니다.</p>
+    </div>
+
+    <ul class="stats">
+      <li><b>90<i>%</i></b><span>평생학습관 만족도</span></li>
+      <li><b>300<i>건+</i></b><span>수강생 결과물</span></li>
+      <li><b>15<i>회</i></b><span>서울시민대학 보조강사</span></li>
+      <li><b>102<i>시간</i></b><span>사내 AI·관리자 코칭</span></li>
+    </ul>
+    <p class="stat-note">※ 위 수치는 2026년 12월 기준, 확인된 실적입니다.</p>
+
+    <div class="orgs">
+      <p class="sub-t">출강 · 협력 기관</p>
+      <ul>
+        <li>서울시민대학<span>동남권캠퍼스</span></li>
+        <li>수원시 평생학습관</li>
+        <li>성남·서대문 여성인력개발센터</li>
+        <li>관악복합평생교육센터</li>
+        <li>강원콘텐츠코리아랩</li>
+        <li>한국AI윤리위원회<span>AI윤리 교육위원</span></li>
+        <li>㈜상상우리<span>상상파트너스 1기</span></li>
+      </ul>
+    </div>
+
+    <div class="career">
+      <p class="sub-t">핵심 경력</p>
+      <ol>
+        <li><span class="n">01</span><span><b>외식·서비스 현장·본사 27년</b><span>매장 운영·서비스 교육·영업교육팀장. 신규 매장 36곳 오픈 교육</span></span></li>
+        <li><span class="n">02</span><span><b>한나전(전자책 출간 과정) 60기 운영·코칭</b><span>AI가 대신 쓰는 글이 아닌 저자 주도 집필 코칭</span></span></li>
+        <li><span class="n">03</span><span><b>사내 AX 프로젝트 리드</b><span>업무 구조화·매장 점검 리포트 자동화 · 실적보고 4시간 → 30분</span></span></li>
+        <li><span class="n">04</span><span><b>2023~현재 성인·직장인 실습형 AI 강의</b><span>평생학습관·여성인력개발센터·교육기관·기업</span></span></li>
+      </ol>
+    </div>
+
+    <div class="creds">
+      <div>
+        <b>자격</b>
+        KAC 인증 코치(한국코치협회) · AI프로젝트지도사 1급 · AI윤리전문가(AIEP) 양성과정 이수 · HRD-NET 식음료서비스·외식경영 NCS 강사자격
+      </div>
+      <div>
+        <b>학력</b>
+        수원대학교 호텔관광경영학과 졸업 · 동 대학원 호텔관광경영학과 석사과정 수료
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── 04 문의 ───── -->
+<section class="inquiry" id="inquiry">
+  <div class="wrap">
+    <div class="inq-grid">
+      <div class="inq-l">
+        <span class="num">04</span>
+        <h2>1분이면 되는 강의 문의</h2>
+        <p class="cv">
+          아래 <b>4가지만</b> 알려 주시면 됩니다. 보내 주신 내용을 확인하고
+          <b>대상과 목적에 맞춘 과정안</b>과 함께 회신드립니다.
+        </p>
+
+        <div class="form-box">
+          <p class="fb-t">문의 시 알려주실 4가지</p>
+          <ol>
+            <li><span class="n">01</span><b>기관명</b><span>회사 · 기관 · 단체 이름</span></li>
+            <li><span class="n">02</span><b>교육 대상</b><span>직급 · 인원 · 학습자 특성</span></li>
+            <li><span class="n">03</span><b>희망 시간·일정</b><span>특강 2시간 / 워크숍 4시간 / 희망 날짜</span></li>
+            <li><span class="n">04</span><b>예산·장소</b><span>예산 범위 · 대면/비대면 · 지역</span></li>
+          </ol>
+        </div>
+
+        <a class="btn btn-pri btn-wide" href="mailto:cleoahn33@gmail.com?subject=%5B%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98%5D%20%EA%B8%B0%EA%B4%80%EB%AA%85%20%E2%80%94%20%ED%9D%AC%EB%A7%9D%20%EA%B5%90%EC%9C%A1%20%EA%B3%BC%EC%A0%95&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EC%95%88%EC%A7%80%ED%9D%AC%20%EA%B0%95%EC%82%AC%EB%8B%98.%0A%EA%B0%95%EC%9D%98%20%EC%84%AD%EC%99%B8%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%20%EC%95%84%EB%9E%98%204%EA%B0%80%EC%A7%80%EB%A5%BC%20%EC%95%8C%EB%A0%A4%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%0A1.%20%EA%B8%B0%EA%B4%80%EB%AA%85%20%3A%0A2.%20%EA%B5%90%EC%9C%A1%20%EB%8C%80%EC%83%81%20%3A%0A3.%20%ED%9D%AC%EB%A7%9D%20%EC%8B%9C%EA%B0%84%C2%B7%EC%9D%BC%EC%A0%95%20%3A%0A4.%20%EC%98%88%EC%82%B0%C2%B7%EC%9E%A5%EC%86%8C%20%3A%0A%0A%EC%B6%94%EA%B0%80%EB%A1%9C%20%EA%B6%81%EA%B8%88%ED%95%9C%20%EC%A0%90%20%3A%0A">
+          이메일로 바로 문의하기 <span class="arw" aria-hidden="true">→</span>
+        </a>
+                <p class="print-only" style="margin-top:18px;font-size:.95rem;font-weight:700;color:#222;letter-spacing:-.01em">
+          강의 문의 · cleoahn33@gmail.com &nbsp;|&nbsp; blog.naver.com/cleoahn
+        </p>
+        <p class="inq-note">버튼을 누르면 위 4가지 항목이 채워진 메일 작성 화면이 열립니다. 메일 앱이 열리지 않으면 아래 주소로 직접 보내 주세요.</p>
+      </div>
+
+      <div class="inq-r">
+        <span class="sub-t">연락처</span>
+        <div class="links">
+          <a href="mailto:cleoahn33@gmail.com">
+            <span>
+              <span class="lab">Email</span>
+              <span class="val">cleoahn33@gmail.com</span>
+              <span class="sub">강의 문의 · 과정안 요청</span>
+            </span>
+            <span class="arw" aria-hidden="true">→</span>
+          </a>
+          <a href="https://blog.naver.com/cleoahn" target="_blank" rel="noopener">
+            <span>
+              <span class="lab">Blog · 진심으로 클레오</span>
+              <span class="val">blog.naver.com/cleoahn</span>
+              <span class="sub">강의 기록과 수업 방식이 궁금하시다면</span>
+            </span>
+            <span class="arw" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <p class="pv">
+          협의가 필요한 부분(인원·시간·기자재·교재)은 과정안과 함께 조율합니다.
+          수업은 실습 중심으로, 참석 인원에 맞춰 순회 코칭으로 진행합니다.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p><b>안지희</b> · AI 업무혁신 · AX 실무 강사</p>
+    <p>© 2026 안지희 · 강의 섭외용 안내 페이지</p>
+  </div>
+</footer>
+
+<div class="pfoot" aria-hidden="true"><span>안지희 · AI 업무혁신 · AX 실무 강사</span><span>cleoahn33@gmail.com</span></div>
+
+</body>
+</html>
