@@ -11,7 +11,7 @@
 
 | 파일 | 역할 |
 |---|---|
-| `index.html` | 페이지 본문 (히어로 프로필 사진 · 2트랙 커리큘럼 · 실적 · FAQ · 문의) |
+| `index.html` | 페이지 본문 (히어로·차별점 · 2트랙 커리큘럼 · 기업 AX 3단계 · 대표 과정 · AX 사례 · 실적·경력 · FAQ · 문의) |
 | `profile.jpg` | 히어로 프로필 사진 (900×1350, JPEG q88, 약 245KB) |
 | `robots.txt` | 검색엔진·AI 봇(Googlebot·Yeti·GPTBot·OAI-SearchBot·ChatGPT-User·ClaudeBot·PerplexityBot) 전체 허용 |
 | `sitemap.xml` | 대표 URL 1개 + 대표 이미지 |
@@ -20,6 +20,8 @@
 `index.html`에는 `Person` **·** `FAQPage` JSON-LD가 들어 있고, FAQ 4문항은 본문 `#faq` 문장과 완전히 같습니다. FAQ 문장을 고칠 때는 본문과 JSON-LD 두 곳을 함께 고쳐 주세요.
 
 ## 수정 방법
+
+> 2026-12-11 AX 고도화(3단계 상품·AX 사례·경력 연도 정정) 이후로는 `index.html`을 직접 수정합니다. 아래 `build.py`는 최초 배포본 생성용이며, 실행하면 직접 수정본을 덮어쓰지 않도록 막아 두었습니다.
 
 - 색: `:root` 변수 (`--acc` 코랄, `--ink` 차콜 등)
 - 내용: 각 `<section>` 안의 글자
