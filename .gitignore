@@ -7,3 +7,5 @@ pdf_build.py
 render.py
 apply_photo.py
 apply_aeo.py
+make_og.py
+og-image.src.html

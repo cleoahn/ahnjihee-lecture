@@ -4,7 +4,7 @@
 
 - **운영 주소**: https://ahnjihee-lecture.vercel.app/
 - **백업(미러)**: https://cleoahn.github.io/ahnjihee-lecture/
-- 파일: `index.html` (CSS 내장) · `profile.jpg` (히어로 프로필 사진) · `robots.txt` · `sitemap.xml` · `llms.txt`
+- 파일: `index.html` (CSS 내장) · `profile.jpg` (히어로 프로필 사진) · `og-image.jpg` (카카오톡·SNS 공유 미리보기) · `robots.txt` · `sitemap.xml` · `llms.txt`
 - 화면에는 보이지 않고 **인쇄·PDF 출력에만 적용되는 인쇄용 스타일**이 함께 들어 있습니다. 브라우저에서 인쇄(Ctrl+P)하면 A4 안내서 4쪽으로 출력됩니다.
 
 ## 구성
@@ -13,6 +13,7 @@
 |---|---|
 | `index.html` | 페이지 본문 (히어로·차별점 · 2트랙 커리큘럼 · 기업 AX 3단계 · 대표 과정 · AX 사례 · 실적·경력 · FAQ · 문의) |
 | `profile.jpg` | 히어로 프로필 사진 (900×1350, JPEG q88, 약 245KB) |
+| `og-image.jpg` | 카카오톡·SNS 링크 공유 미리보기 이미지 (1200×630, JPEG q92, 약 75KB). 흰 배경 · 코랄 포인트 · 오른쪽 프로필 사진 |
 | `robots.txt` | 검색엔진·AI 봇(Googlebot·Yeti·GPTBot·OAI-SearchBot·ChatGPT-User·ClaudeBot·PerplexityBot) 전체 허용 |
 | `sitemap.xml` | 대표 URL 1개 + 대표 이미지 |
 | `llms.txt` | AI 검색엔진이 인용할 수 있는 요약(전문 분야·2트랙·실적·출강 기관·문의·FAQ) |
@@ -27,6 +28,14 @@
 - 내용: 각 `<section>` 안의 글자
 - 사진: `profile.jpg`를 같은 이름으로 바꿔 올리면 됩니다 (2:3 세로 비율 권장).
 - 인쇄용: `@media print` 블록
+
+## 링크 공유 미리보기(OG 이미지)
+
+- `index.html`의 `<head>`에 `og:*`·`twitter:*` 태그가 들어 있습니다. `og:image`·`twitter:image`는 `https://ahnjihee-lecture.vercel.app/og-image.jpg`(절대 URL, 1200×630).
+- 이미지 다시 만들기: `LD_LIBRARY_PATH=/workspace/.tmplibs/root/usr/lib/x86_64-linux-gnu python3 make_og.py`
+  - `make_og.py`가 `og-image.src.html`(1200×630 HTML, Pretendard 글꼴, `profile.jpg`)을 만들어 2배 해상도로 렌더링한 뒤 1200×630 `og-image.jpg`로 저장합니다.
+- 문구·사진을 바꾸면 `make_og.py` 안의 HTML을 고치고 다시 실행한 뒤 커밋·푸시합니다.
+- 카카오톡은 공유 미리보기를 한 번 캐시하므로, 이미지·문구를 바꾼 뒤에는 카카오 Developers의 [캐시 삭제 도구](https://developers.kakao.com/tool/clear/og)에서 `https://ahnjihee-lecture.vercel.app/`를 정리해야 새 미리보기가 보입니다.
 
 ## 다시 빌드하기
 
