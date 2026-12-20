@@ -9,3 +9,9 @@ apply_photo.py
 apply_aeo.py
 make_og.py
 og-image.src.html
+
+make_og_v2.py
+og-image-v2.src.html
+og-image-v2.jpg
+.og-image-v2-2x.png
+check-*.png
