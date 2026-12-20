@@ -12,6 +12,7 @@
 | 파일 | 역할 |
 |---|---|
 | `index.html` | 페이지 본문 (히어로·차별점 · 2트랙 커리큘럼 · 기업 AX 3단계 · 대표 과정 · AX 사례 · 실적·경력 · FAQ · 문의) |
+| `coaching-1226.html` | 2026.12.26(토) 수내도서관 「코칭 체험 모임」 모바일 안내서 (유인물 QR 연결 · 모임 후 1:1 코칭 신청 폼 링크 포함) → https://ahnjihee-lecture.vercel.app/coaching-1226.html |
 | `profile.jpg` | 히어로 프로필 사진 (900×1350, JPEG q88, 약 245KB) |
 | `og-image.jpg` | 카카오톡·SNS 링크 공유 미리보기 이미지 (1200×630, JPEG q92, 약 75KB). 흰 배경 · 코랄 포인트 · 오른쪽 프로필 사진 |
 | `robots.txt` | 검색엔진·AI 봇(Googlebot·Yeti·GPTBot·OAI-SearchBot·ChatGPT-User·ClaudeBot·PerplexityBot) 전체 허용 |
