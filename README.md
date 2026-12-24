@@ -16,6 +16,8 @@
 | `coaching-1226-today.html` | 같은 모임의 **당일 현장용 B버전 (연말 에디션)** — 04 오늘의 3시간: My 2026 Album(자기소개 &amp; 라포) → 2인 질문 체험(코치 역할 예시 질문 3단계) → My Next Album(앨범 제목·타이틀곡·피처링·한마디) &amp; 관찰 나눔 + 미리 읽어 볼 글. 유료 코칭·가격·계약서 안내 없음. `noindex, nofollow`, 유인물 QR·현장 공개용 → https://ahnjihee-lecture.vercel.app/coaching-1226-today.html |
 | (참고) `coaching-1226.html`은 **사전 발송용 A버전** — 01~03 + 미리 읽어 볼 글만 수록 |
 | `profile.jpg` | 히어로 프로필 사진 (900×1350, JPEG q88, 약 245KB) |
+| `doodle-think.png` · `doodle-talk.png` | B버전 히어로·STEP 2에 쓰는 오리지널 손그림 두들 일러스트 (투명 PNG · 버건디 라인). 원본·색상별 변형은 `work/coaching-1226-build/doodle_*.png` |
+| `og-coaching-1226.png` · `og-coaching-1226-today.png` | 12/26 코칭 모임 A·B 전용 OG 썸네일 (1200×630). A는 `coaching-1226.html`, B는 `coaching-1226-today.html`의 `og:image` |
 | `og-image-v2.png` | 카카오톡·SNS·네이버 블로그 링크 공유 미리보기 이미지 (1200×630, PNG, 약 188KB). 흰 배경 · 코랄 포인트 · 오른쪽 프로필 사진. 이름·직함·핵심 문구·사진을 모두 가운데 630×630 정방형 안전 영역(x 308~892, y 92~556) 안에 배치해, 네이버 블로그 카드가 좌우를 좁게 크롭해도 잘리지 않습니다. 좌우 240px 이상은 완전한 여백 |
 | `og-image.jpg` | 이전 OG 이미지 (1200×630, JPEG q92, 약 75KB). 좁게 크롭될 때 왼쪽 글자가 잘려 `og-image-v2.png`로 교체, 기존 캐시·링크 대비용으로 보관 |
 | `robots.txt` | 검색엔진·AI 봇(Googlebot·Yeti·GPTBot·OAI-SearchBot·ChatGPT-User·ClaudeBot·PerplexityBot) 전체 허용 |
