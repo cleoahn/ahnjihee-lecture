@@ -13,7 +13,7 @@
 |---|---|
 | `index.html` | 페이지 본문 (히어로·차별점 · 2트랙 커리큘럼 · 기업 AX 3단계 · 대표 과정 · AX 사례 · 실적·경력 · FAQ · 문의) |
 | `coaching-1226.html` | 2026.12.26(토) 수내도서관 「코칭 체험 모임」 모바일 안내서 (유인물 QR 연결 · 모임 후 1:1 코칭 신청 폼 링크 포함) → https://ahnjihee-lecture.vercel.app/coaching-1226.html |
-| `coaching-1226-today.html` | 같은 모임의 **당일 현장용 B버전** — 04 오늘의 3시간(2인 질문 체험 예시 질문 3단계 · 관찰 나눔) · 05 1:1 코칭 연결 포함. `noindex, nofollow`, 유인물 QR·현장 공개용 → https://ahnjihee-lecture.vercel.app/coaching-1226-today.html |
+| `coaching-1226-today.html` | 같은 모임의 **당일 현장용 B버전 (연말 에디션)** — 04 오늘의 3시간: My 2026 Album(자기소개 &amp; 라포) → 2인 질문 체험(코치 역할 예시 질문 3단계) → My Next Album(앨범 제목·타이틀곡·피처링·한마디) &amp; 관찰 나눔 + 미리 읽어 볼 글. 유료 코칭·가격·계약서 안내 없음. `noindex, nofollow`, 유인물 QR·현장 공개용 → https://ahnjihee-lecture.vercel.app/coaching-1226-today.html |
 | (참고) `coaching-1226.html`은 **사전 발송용 A버전** — 01~03 + 미리 읽어 볼 글만 수록 |
 | `profile.jpg` | 히어로 프로필 사진 (900×1350, JPEG q88, 약 245KB) |
 | `og-image-v2.png` | 카카오톡·SNS·네이버 블로그 링크 공유 미리보기 이미지 (1200×630, PNG, 약 188KB). 흰 배경 · 코랄 포인트 · 오른쪽 프로필 사진. 이름·직함·핵심 문구·사진을 모두 가운데 630×630 정방형 안전 영역(x 308~892, y 92~556) 안에 배치해, 네이버 블로그 카드가 좌우를 좁게 크롭해도 잘리지 않습니다. 좌우 240px 이상은 완전한 여백 |
