@@ -5,9 +5,10 @@
 - 웹사이트: https://ahnjihee-lecture.vercel.app/
 - 이메일: cleoahn33@gmail.com
 - 블로그(진심으로 클레오): https://blog.naver.com/cleoahn
+- 전체 프로필·경력(CV): https://cleoahn.github.io/cv/
 - 프로필 사진: https://ahnjihee-lecture.vercel.app/profile.jpg
 - 언어: 한국어 (ko)
-- 최종 갱신: 2026-12-21
+- 최종 갱신: 2026-12-26
 
 ## 페이지 구성
 
@@ -103,7 +104,7 @@ AI를 실제 업무에 적용하여 일하는 방식을 개선하기
 | 평생학습관 만족도 | 90% |
 | 수강생 결과물 | 300건+ |
 | 현장·조직 운영 | 27년 |
-| 사내 AI·관리자 코칭 | 102시간 |
+| 누적 코칭 | 330시간 |
 
 ## 경력
 
@@ -175,4 +176,5 @@ A. 3단계 중 필요한 단계만 골라 시작할 수 있습니다. 처음 도
 - 강의 섭외 안내 페이지: https://ahnjihee-lecture.vercel.app/
 - 코칭 체험 모임 안내 페이지: https://ahnjihee-lecture.vercel.app/coaching-1226.html
 - 같은 페이지(GitHub Pages 미러): https://cleoahn.github.io/ahnjihee-lecture/
+- 전체 프로필·경력(CV): https://cleoahn.github.io/cv/
 - 블로그: https://blog.naver.com/cleoahn
